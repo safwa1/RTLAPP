@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Laravel</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.bunny.net">
+
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;600;700;800;900&display=swap"
+          rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <style>
+        :root {
+            --border-new: #f2f2f2;
+            --ss-orange: #ff891c;
+            --ss-dark-organge: #f06351;
+        }
+    </style>
+    <style type="text/tailwindcss">
+        @theme {
+            --font-sans: "Expo_bok", ui-sans-serif, system-ui, sans-serif;
+            --font-heading: "Expo_bld", "Expo_sim", ui-sans-serif, system-ui, sans-serif;
+
+            --color-brand-gold: #EFBA4A;
+            --color-brand-gold-light: #EBBC62;
+            --color-brand-amber: #E2A727;
+            --color-brand-yellow-soft: #F7D18A;
+            --color-brand-brown: #CC9200;
+
+            --color-secondary: #ff891c;
+            --color-secondary-light: #ffb776;
+            --color-secondary-dark: #e06a00;
+
+            --color-neutral-dark: #22324C;
+            --color-neutral-gray: #5B6B7A;
+            --color-neutral-light: #F5F8FC;
+
+            --color-success: #2DBE6C;
+            --color-warning: #F7A041;
+            --color-error: #E05252;
+        }
+    </style>
+
+    <style>
+        body {
+            font-family: 'Expo_lit', ui-sans-serif, system-ui, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .fixed-page-background {
+            z-index: 1;
+            background-image: linear-gradient(45deg, #eef, #e7e5ff 10%, #eeeef5 23%, #f6f0ff 40%, #eeedff 61%, #ecf2ff 80%, #f5eafa);
+            position: fixed;
+            inset: 0%;
+        }
+
+        .fixed-page-background_img {
+            width: 100%;
+            height: 100vh;
+            position: absolute;
+            inset: 0%
+        }
+
+        .blur {
+            opacity: 1;
+            -webkit-backdrop-filter: blur(17px);
+            backdrop-filter: blur(17px);
+            width: 100%;
+            height: 100vh;
+            display: none;
+            position: fixed;
+            inset: 0%
+        }
+
+        .page-wrapper {
+            z-index: 2;
+            position: relative
+        }
+
+        .base-card {
+            border: 1px solid var(--border-new);
+            background-color: #fcfcfc66;
+            box-shadow: 1px 0 #fff, 0 13px 1rem #1d1f2708
+        }
+
+        .bgm {
+            background-image: linear-gradient(315deg, #fffbee, #fff2ec 10%, snow 23%, #fbf8ff 40%, #faf5ff 61%, #fbecff 80%, #f6e2ff);
+            border-radius: 1.5rem;
+            padding-top: 2.8125rem
+        }
+
+        .stat-card {
+            grid-column-gap: 1rem;
+            grid-row-gap: 1rem;
+            border: 1px solid var(--border-new);
+            background-color: #ffffff4d;
+            border-radius: 1.5rem;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            display: flex;
+            transition: all 0.8s ease-out;
+        }
+
+        .stat-card.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .wbg {
+            border: 1px solid var(--border-new);
+            background-color: #ffffff4d;
+        }
+
+        .icon-grid_item {
+            grid-column-gap: 1rem;
+            grid-row-gap: 1rem;
+            border: 1px solid var(--border-new);
+            background-color: #ffffff4d;
+            border-radius: 1.5rem;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: flex-start;
+            min-height: 16.25rem;
+            padding: 2.5rem;
+            display: flex
+        }
+
+        .icon-grid_icon {
+            width: 2rem
+        }
+
+        .card1 {
+            background-color: #ffffff82;
+            border: 1px solid #ffffff80;
+            border-radius: 1.5rem;
+            box-shadow: 1px 0 #fff, 0 8px 1.125rem #2a349308
+        }
+
+
+        .button-l {
+            /*background-color: var(--ss-orange);*/
+            text-align: center;
+            border-radius: 5rem;
+            flex: 0 auto;
+            font-weight: 600;
+            transition: transform .25s cubic-bezier(.165, .84, .44, 1), box-shadow .25s cubic-bezier(.165, .84, .44, 1);
+            /*display: block*/
+        }
+
+        .button-l:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 15px #ff891c4d
+        }
+
+        .button-l:active {
+            box-shadow: none;
+            transform: none
+        }
+    </style>
+    <style>
+        /* Stat card animation */
+        .stat-card {
+            animation: fade-in-scale 0.8s ease-out forwards;
+            opacity: 0;
+            transform: scale(0.9);
+        }
+
+        .stat-card:nth-child(1) {
+            animation-delay: 0.8s;
+        }
+
+        .stat-card:nth-child(2) {
+            animation-delay: 1s;
+        }
+
+        .stat-card:nth-child(3) {
+            animation-delay: 1.2s;
+        }
+
+        .stat-card:nth-child(4) {
+            animation-delay: 1.4s;
+        }
+
+        @keyframes fade-in-scale {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .qiamna-card {
+            border: 1px solid var(--border-new);
+            background-color: #ffffff4d;
+            border-radius: 1.5rem;
+        }
+
+        .shahm-card {
+            background-color: #ffffff82;
+            border: 1px solid #ffffff80;
+            border-radius: 1.5rem;
+            box-shadow: 1px 0 #fff, 0 8px 1.125rem #2a349308;
+        }
+
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+<div class="page-wrapper">
+    <!-- Navbar -->
+    <header class="sticky top-0 z-50 bg-transparent" id="navbar">
+        <nav class="mx-auto container px-4 sm:px-6 lg:px-8" aria-label="القائمة الرئيسية">
+            <div class="flex h-16 items-center justify-between">
+                <!-- Brand max-w-7xl -->
+                <div class="flex items-center">
+                    <a href="/" class="flex items-center gap-3 text-gray-800 hover:text-brand-gold">
+                        <img src="http://localhost:8000/assets/sahm-logo.svg" alt="سهم القابضة"
+                             class="h-8 w-auto">
+                        <span class="text-base sm:text-lg font-semibold">سهم القابضة</span>
+                    </a>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-6 text-sm">
+                    <a href="#home"
+                       class="text-gray-700 hover:text-brand-gold-light font-semibold transition">الرئيسية</a>
+                    <a href="#about" class="text-gray-700 hover:text-brand-gold-light font-semibold transition">عن
+                        الشركة</a>
+                    <a href="#services"
+                       class="text-gray-700 hover:text-brand-gold-light font-semibold transition">خدماتنا</a>
+                    <a href="#services"
+                       class="text-gray-700 hover:text-brand-gold-light font-semibold transition">رؤيتنا</a>
+                    <a href="#services"
+                       class="text-gray-700 hover:text-brand-gold-light font-semibold transition">شركاتنا</a>
+                    <a href="#contact" class="text-gray-700 hover:text-brand-gold-light font-semibold transition">اتصل
+                        بنا</a>
+                </div>
+
+                <button onclick="window.open('https://wa.me/966558555229', '_blank');"
+                        data-slot="button"
+                        class="hidden md:inline-flex items-center justify-center rounded-full gap-2 whitespace-nowrap text-sm transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([class*='size-'])]:size-4 shrink-0 [&amp;_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive shadow-xs h-9 has-[&gt;svg]:px-3 bg-brand-gold hover:bg-brand-amber text-white font-semibold px-6 py-2">
+                    ابدأ رحلتك الاستثمارية
+                </button>
+
+                <!-- Mobile Toggle -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" type="button" aria-controls="mobile-menu" aria-expanded="false"
+                            class="p-2 rounded-md text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-transparent transition-transform duration-300">
+                        <span class="sr-only">فتح القائمة</span>
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu"
+             class="md:hidden overflow-hidden border-t border-gray-200 transform origin-top transition-all duration-300 ease-out max-h-0 opacity-0 scale-y-95 invisible pointer-events-none"
+             role="region" aria-label="قائمة الجوال">
+            <div class="px-4 py-3 space-y-2 bg-white/30 backdrop-blur">
+                <a href="#home" class="block font-semibold px-3 py-2 rounded-md text-gray-700 hover:bg-gray-100">الرئيسية</a>
+                <a href="#about" class="block font-semibold px-3 py-2 rounded-md text-gray-700 hover:bg-gray-100">عن
+                    الشركة</a>
+                <a href="#services" class="block font-semibold px-3 py-2 rounded-md text-gray-700 hover:bg-gray-100">خدماتنا</a>
+                <a href="#services" class="block font-semibold px-3 py-2 rounded-md text-gray-700 hover:bg-gray-100">رؤيتنا</a>
+                <a href="#services" class="block font-semibold px-3 py-2 rounded-md text-gray-700 hover:bg-gray-100">شركاتنا</a>
+                <a href="#contact" class="block font-semibold px-3 py-2 rounded-md text-gray-700 hover:bg-gray-100">اتصل
+                    بنا</a>
+                <button onclick="window.open('https://wa.me/966558555229', '_blank');" data-slot="button"
+                        class="flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([class*='size-'])]:size-4 shrink-0 [&amp;_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive shadow-xs h-9 has-[&gt;svg]:px-3 bg-brand-gold hover:bg-brand-amber text-neutral-100 font-semibold px-6 py-2">
+                    ابدأ رحلتك الاستثمارية
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Content -->
+    <main class="mx-auto">
+
+
+        <section id="hero" class="py-24 md:py-0">
+            <div class="container md:min-h-screen mx-auto px-6 flex flex-col items-center justify-center gap-12">
+
+                <div class="md:w-1/2 text-center flex flex-col items-center justify-center">
+                    <h1 class="font-heading text-5xl md:text-6xl text-brand-brown mb-4 leading-tight md:text-nowrap">
+                        شركة سهم القابضة التجارية
+                    </h1>
+                    <h3 class="font-sans text-lg md:text-2xl text-brand-amber mb-6">
+                        رؤية استثمارية رائدة لمستقبل مزدهر
+                    </h3>
+                    <p class="text-gray-700/60 font-semibold text-sm md:text-lg max-w-lg text-center">
+                        شركة استثمارية سعودية رائدة برأس مال قدره 200 مليون ريال سعودي، وتقدر قيمتها السوقية بـ 2
+                        مليار ريال، نقود التحول في القطاعات
+                        الحيوية والتقنية لدعم رؤية السعودية 2030.
+                    </p>
+                    <div class="mt-8 flex justify-start gap-4">
+                        <a href="#services"
+                           class="bg-brand-gold hover:bg-brand-amber text-white text-sm font-semibold px-6 py-3 rounded-lg shadow hover:shadow-md transition">
+                            اكتشف خدماتنا
+                        </a>
+                        <a href="#about"
+                           class=" hover:shadow-md bg-white shadow text-brand-brown hover:bg-brand-yellow-soft hover:text-black text-sm font-semibold px-6 py-3 rounded-lg transition">
+                            من نحن
+                        </a>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 px-6 md:pt-10 md:grid-cols-4 gap-8 md:gap-20 mx-auto">
+                    <div class="text-center stat-card opacity-0 transform scale-90">
+                        <div class="counter text-4xl text-brand-gold mb-2" data-target="200"
+                             style="font-family: 'Montserrat', sans-serif;">0
+                        </div>
+                        <div class="text-brand-brown font-semibold">مليون ريال رأس المال</div>
+                    </div>
+                    <div class="text-center stat-card opacity-0 transform scale-90">
+                        <div class="counter text-4xl text-brand-gold mb-2" data-target="2"
+                             style="font-family: 'Montserrat', sans-serif;">0
+                        </div>
+                        <div class="text-brand-brown font-semibold">مليار ريال قيمة سوقية</div>
+                    </div>
+                    <div class="text-center stat-card opacity-0 transform scale-90">
+                        <div class="counter text-4xl text-brand-gold mb-2" data-target="15" data-prefix="+"
+                             style="font-family: 'Montserrat', sans-serif;">0
+                        </div>
+                        <div class="text-brand-brown font-semibold">سنة من الخبرة</div>
+                    </div>
+                    <div class="text-center stat-card opacity-0 transform scale-90">
+                        <div class="counter text-4xl text-brand-gold mb-2" data-target="2000" data-prefix="+"
+                             style="font-family: 'Montserrat', sans-serif;">0
+                        </div>
+                        <div class="text-brand-brown font-semibold">مشروع منجز</div>
+                    </div>
+                </div>
+
+
+            </div>
+        </section>
+
+        <section id="about" class="md:py-20">
+            <div class="container mx-auto px-6 md:px-4">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+
+                    <!-- Content -->
+                    <div class="space-y-6">
+                        <h2 class="text-4xl md:text-24xl font-bold text-brand-brown mb-6">
+                            من نحن
+                        </h2>
+                        <p class="text-lg text-gray-700 mb-8 leading-relaxed">
+                            شركة سهم القابضة هي شركة استثمارية سعودية رائدة برأس مال قدره 2 مليار ريال سعودي،
+                            متخصصة في إدارة وتنمية قطاعات متعددة تشمل المقاولات، التوريد، التجارة، العقار،
+                            الخدمات التقنية، وإدارة المحافظ الرقمية.
+                        </p>
+                        <p class="text-lg text-gray-700 mb-8 leading-relaxed">
+                            نلتزم بتقديم حلول مبتكرة ومستدامة تعزز من دورنا الاستراتيجي في دعم الاقتصاد الوطني
+                            وتلبية احتياجات السوق المحلية والإقليمية، وفق أعلى معايير الجودة والحوكمة.
+                        </p>
+
+                        <!-- Features -->
+
+                        <div class="space-y-6">
+                            <div class="flex items-start space-x-4">
+                                <div
+                                    class="flex-shrink-0 w-12 h-12 wbg rounded-lg flex items-center justify-center ml-4">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                         fill="none" stroke="currentColor"
+                                         stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                         class="h-6 w-6 text-brand-amber"
+                                         aria-hidden="true">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <circle cx="12" cy="12" r="6"></circle>
+                                        <circle cx="12" cy="12" r="2"></circle>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-semibold text-brand-brown mb-2">
+                                        رؤية استراتيجية
+                                    </h3>
+                                    <p class="text-gray-600">
+                                        نركز على الاستثمار المستدام في القطاعات الحيوية والتقنية
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-4">
+                                <div
+                                    class="flex-shrink-0 w-12 h-12 wbg rounded-lg flex items-center justify-center ml-4">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                         fill="none" stroke="currentColor"
+                                         stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                         class="h-6 w-6 text-brand-amber"
+                                         aria-hidden="true">
+                                        <path
+                                            d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"></path>
+                                        <circle cx="12" cy="8" r="6"></circle>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-semibold text-brand-brown mb-2">
+                                        معايير الجودة
+                                    </h3>
+                                    <p class="text-gray-600">
+                                        نلتزم بأعلى معايير الجودة والحوكمة في جميع أعمالنا
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-4">
+                                <div
+                                    class="flex-shrink-0 w-12 h-12 wbg rounded-lg flex items-center justify-center ml-4">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                         fill="none" stroke="currentColor"
+                                         stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                         class="h-6 w-6 text-brand-amber"
+                                         aria-hidden="true">
+                                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                                        <path d="M16 3.128a4 4 0 0 1 0 7.744"></path>
+                                        <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                                        <circle cx="9" cy="7" r="4"></circle>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-semibold text-brand-brown mb-2">
+                                        فريق متخصص
+                                    </h3>
+                                    <p class="text-gray-600">
+                                        فريق من الخبراء المتخصصين في مختلف المجالات الاستثمارية
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative">
+                        <div
+                            class="relative base-card bgm rounded-3xl p-8 text-white overflow-hidden"
+                            style="color: rgb(32, 34, 40)">
+                            <!-- Background Pattern -->
+                            <div class="absolute inset-0 opacity-10">
+                                <div
+                                    class="absolute top-0 right-0 w-40 h-40 bg-brand-gold rounded-full -translate-y-20 translate-x-20"></div>
+                                <div
+                                    class="absolute bottom-0 left-0 w-32 h-32 bg-white rounded-full translate-y-16 -translate-x-16"></div>
+                            </div>
+
+                            <div class="relative z-10">
+                                <h3 class="text-2xl font-bold mb-6">لماذا نحن مختلفون؟</h3>
+                                <div class="space-y-4">
+                                    <div class="flex items-center space-x-3 ">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                             viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                             class="h-5 w-5 text-brand-amber ml-2"
+                                             aria-hidden="true">
+                                            <path d="M21.801 10A10 10 0 1 1 17 3.335"></path>
+                                            <path d="m9 11 3 3L22 4"></path>
+                                        </svg>
+                                        <span>خبرة تزيد عن 15 عاماً في السوق السعودي</span>
+                                    </div>
+                                    <div class="flex items-center space-x-3">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                             viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                             class="h-5 w-5 text-brand-amber ml-2"
+                                             aria-hidden="true">
+                                            <path d="M21.801 10A10 10 0 1 1 17 3.335"></path>
+                                            <path d="m9 11 3 3L22 4"></path>
+                                        </svg>
+                                        <span>محفظة استثمارية متنوعة ومتوازنة</span>
+                                    </div>
+                                    <div class="flex items-center space-x-3">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                             viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                             class="h-5 w-5 text-brand-amber ml-2"
+                                             aria-hidden="true">
+                                            <path d="M21.801 10A10 10 0 1 1 17 3.335"></path>
+                                            <path d="m9 11 3 3L22 4"></path>
+                                        </svg>
+                                        <span>التزام بمعايير الحوكمة والشفافية</span>
+                                    </div>
+                                    <div class="flex items-center space-x-3">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                             viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                             class="h-5 w-5 text-brand-amber ml-2"
+                                             aria-hidden="true">
+                                            <path d="M21.801 10A10 10 0 1 1 17 3.335"></path>
+                                            <path d="m9 11 3 3L22 4"></path>
+                                        </svg>
+                                        <span>دعم رؤية السعودية 2030</span>
+                                    </div>
+                                </div>
+
+                                <div class="mt-8 p-4 bg-white/40 rounded-xl backdrop-blur-lg text-center">
+                                    <div class="text-3xl text-brand-gold-light mb-1"
+                                         style="font-family: 'Montserrat', sans-serif;">2030
+                                    </div>
+                                    <div class="text-md opacity-90">رؤية المملكة</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="vision" class="py-20">
+            <div class="container mx-auto px-4">
+                <!-- Vision Section -->
+                <div class="mb-20">
+                    <div class="fade-in-up text-center mb-12">
+                        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full mb-6 bg-brand-brown">
+                            <!-- Eye Icon -->
+                            <svg class="h-8 w-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                      d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                      d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                            </svg>
+                        </div>
+                        <h2 class="text-4xl md:text-5xl font-bold mb-6 color text-brand-brown">
+                            رؤيتنا
+                        </h2>
+                    </div>
+
+                    <div class=" max-w-4xl mx-auto">
+                        <div class="base-card bgm rounded-3xl p-8 md:p-12 text-white relative overflow-hidden "
+                             style="color: rgb(32, 34, 40)">
+                            <!-- Background Pattern -->
+                            <div class="absolute inset-0 opacity-10">
+                                <div
+                                    class="absolute top-0 right-0 w-40 h-40 rounded-full -translate-y-20 translate-x-20 bg-brand-gold"></div>
+                                <div
+                                    class="absolute bottom-0 left-0 w-32 h-32 bg-white rounded-full translate-y-16 -translate-x-16"></div>
+                            </div>
+
+                            <div class="relative z-10">
+                                <p class="text-xl md:text-2xl leading-relaxed text-center">
+                                    أن نكون من بين أكبر الشركات القابضة والاستثمارية المتنوعة في المنطقة، عبر الاستثمار
+                                    المستدام في القطاعات الحيوية والتقنية، والابتكار في تقديم الحلول المالية والرقمية،
+                                    بما يسهم في تعزيز مكانة المملكة كوجهة اقتصادية رائدة عالمياً ويدعم تحقيق رؤية
+                                    السعودية 2030.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Goals Section -->
+                <div class="mb-20">
+                    <div class="fade-in-up text-center mb-12">
+                        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full mb-6 bg-brand-gold">
+                            <!-- Target Icon -->
+                            <svg class="h-8 w-8 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="10"/>
+                                <circle cx="12" cy="12" r="6"/>
+                                <circle cx="12" cy="12" r="2"/>
+                            </svg>
+                        </div>
+                        <h2 class="text-4xl md:text-5xl font-bold mb-6 text-brand-brown">
+                            أهدافنا
+                        </h2>
+                    </div>
+
+                    <div class="max-w-4xl mx-auto">
+                        <div class="space-y-6">
+                            <div
+                                class=" flex items-start space-x-4 card1 rounded-2xl p-6 hover:shadow-xl transition-shadow duration-300">
+                                <div
+                                    class="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm ml-4 bg-brand-yellow-soft text-yellow-700">
+                                    1
+                                </div>
+                                <p class="text-gray-700 leading-relaxed">
+                                    تعظيم العوائد الاستثمارية عبر تنويع وإدارة فعّالة للأصول
+                                </p>
+                            </div>
+
+                            <div
+                                class=" flex items-start space-x-4 card1 rounded-2xl p-6 hover:shadow-xl transition-shadow duration-300">
+                                <div
+                                    class="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm ml-4 bg-brand-yellow-soft text-yellow-700">
+                                    2
+                                </div>
+                                <p class="text-gray-700 leading-relaxed">
+                                    قيادة التحول في الخدمات الرقمية والمالية عبر إدارة المحافظ الرقمية بطرق مبتكرة وآمنة
+                                </p>
+                            </div>
+
+                            <div
+                                class="flex items-start space-x-4 card1 rounded-2xl p-6 hover:shadow-xl transition-shadow duration-300">
+                                <div
+                                    class="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm ml-4 bg-brand-yellow-soft text-yellow-700">
+                                    3
+                                </div>
+                                <p class="text-gray-700 leading-relaxed">
+                                    دعم التنمية الوطنية من خلال مشاريع بنية تحتية وتجارية وتقنية متقدمة
+                                </p>
+                            </div>
+
+                            <div
+                                class="flex items-start space-x-4 card1 rounded-2xl p-6 hover:shadow-xl transition-shadow duration-300">
+                                <div
+                                    class="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm ml-4 bg-brand-yellow-soft text-yellow-700">
+                                    4
+                                </div>
+                                <p class="text-gray-700 leading-relaxed">
+                                    بناء شراكات استراتيجية محلية ودولية تسهم في نقل الخبرات والتقنيات
+                                </p>
+                            </div>
+
+                            <div
+                                class="flex items-start space-x-4 card1 rounded-2xl p-6 hover:shadow-xl transition-shadow duration-300">
+                                <div
+                                    class="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm ml-4 bg-brand-yellow-soft text-yellow-700">
+                                    5
+                                </div>
+                                <p class="text-gray-700 leading-relaxed">
+                                    تعزيز الاستدامة والمسؤولية الاجتماعية بما يخدم المجتمع والبيئة
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Values Section -->
+                <div>
+                    <div class="fade-in-up text-center mb-12">
+                        <h2 class="text-4xl md:text-5xl font-bold mb-6 text-brand-brown">
+                            قيمنا
+                        </h2>
+                        <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                            القيم التي نؤمن بها وتوجه مسيرتنا نحو التميز والنجاح
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- النزاهة -->
+                        <div class=" qiamna-card p-8 transition-all duration-300 hover-lift group">
+                            <div class="text-center">
+                                <div
+                                    class="inline-flex items-center justify-center w-16 h-16 rounded-2xl mb-6 hover-scale transition-transform duration-300 bg-secondary-light/20">
+                                    <!-- Shield Icon -->
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                         stroke-linejoin="round" class="h-8 w-8 text-secondary" aria-hidden="true">
+                                        <path
+                                            d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path>
+                                    </svg>
+                                </div>
+                                <h3 class="text-2xl font-bold mb-4 text-secondary">
+                                    النزاهة
+                                </h3>
+                                <p class="text-gray-600 leading-relaxed">
+                                    الشفافية والالتزام في جميع تعاملاتنا
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- الابتكار -->
+                        <div class=" qiamna-card p-8 transition-all duration-300 hover-lift group">
+                            <div class="text-center">
+                                <div
+                                    class="inline-flex items-center justify-center w-16 h-16 rounded-2xl mb-6 hover-scale transition-transform duration-300 bg-secondary-light/20">
+                                    <!-- Zap Icon -->
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                         stroke-linejoin="round"
+                                         class="h-8 w-8 text-secondary" aria-hidden="true">
+                                        <path
+                                            d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"></path>
+                                    </svg>
+                                </div>
+                                <h3 class="text-2xl font-bold mb-4 text-secondary">
+                                    الابتكار
+                                </h3>
+                                <p class="text-gray-600 leading-relaxed">
+                                    حلول حديثة تشمل الرقمية والمالية
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- الاستدامة -->
+                        <div class=" qiamna-card p-8 transition-all duration-300 hover-lift group">
+                            <div class="text-center">
+                                <div
+                                    class="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br rounded-2xl mb-6 hover-scale transition-transform duration-300 bg-secondary-light/20">
+                                    <!-- Heart Icon -->
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                         stroke-linejoin="round"
+                                         class="h-8 w-8 text-secondary" aria-hidden="true">
+                                        <path
+                                            d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
+                                    </svg>
+                                </div>
+                                <h3 class="text-2xl font-bold mb-4 text-secondary">
+                                    الاستدامة
+                                </h3>
+                                <p class="text-gray-600 leading-relaxed">
+                                    مشاريع صديقة للبيئة ومسؤولة اجتماعياً
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- التميز -->
+                        <div class=" qiamna-card p-8 transition-all duration-300 hover-lift group">
+                            <div class="text-center">
+                                <div
+                                    class="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br rounded-2xl mb-6 hover-scale transition-transform duration-300 bg-secondary-light/20">
+                                    <!-- Crown Icon -->
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                         stroke-linejoin="round"
+                                         class="h-8 w-8 text-secondary" aria-hidden="true">
+                                        <path
+                                            d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"></path>
+                                        <path d="M5 21h14"></path>
+                                    </svg>
+                                </div>
+                                <h3 class="text-2xl font-bold mb-4 text-secondary">
+                                    التميز
+                                </h3>
+                                <p class="text-gray-600 leading-relaxed">
+                                    تحقيق أعلى معايير الجودة
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- العمل الجماعي -->
+                        <div class=" qiamna-card p-8 transition-all duration-300 hover-lift group">
+                            <div class="text-center">
+                                <div
+                                    class="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br rounded-2xl mb-6 hover-scale transition-transform duration-300 bg-secondary-light/20">
+                                    <!-- Users Icon -->
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                         stroke-linejoin="round"
+                                         class="h-8 w-8 text-secondary" aria-hidden="true">
+                                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                                        <path d="M16 3.128a4 4 0 0 1 0 7.744"></path>
+                                        <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                                        <circle cx="9" cy="7" r="4"></circle>
+                                    </svg>
+                                </div>
+                                <h3 class="text-2xl font-bold mb-4 text-secondary">
+                                    العمل الجماعي
+                                </h3>
+                                <p class="text-gray-600 leading-relaxed">
+                                    التعاون لتحقيق الأهداف المشتركة
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- المسؤولية -->
+                        <div class="qiamna-card p-8 transition-all duration-300 hover-lift group">
+                            <div class="text-center">
+                                <div
+                                    class="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br rounded-2xl mb-6 hover-scale transition-transform duration-300 bg-secondary-light/20">
+                                    <!-- Handshake Icon -->
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                         stroke-linejoin="round"
+                                         class="h-8 w-8 text-secondary" aria-hidden="true">
+                                        <path d="m11 17 2 2a1 1 0 1 0 3-3"></path>
+                                        <path
+                                            d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"></path>
+                                        <path d="m21 3 1 11h-2"></path>
+                                        <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"></path>
+                                        <path d="M3 4h8"></path>
+                                    </svg>
+                                </div>
+                                <h3 class="text-2xl font-bold mb-4 text-secondary">
+                                    المسؤولية
+                                </h3>
+                                <p class="text-gray-600 leading-relaxed">
+                                    الوفاء تجاه المجتمع والعملاء
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="subsidiaries" class="py-20">
+            <div class="container mx-auto px-4">
+                <!-- Section Header -->
+                <div class="fade-in-up text-center mb-16">
+                    <div class="inline-flex items-center justify-center w-16 h-16 rounded-full mb-6 bg-brand-brown">
+                        <!-- Building Icon -->
+                        <svg class="h-8 w-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                  d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                        </svg>
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6 text-brand-brown">
+                        شركاتنا التابعة
+                    </h2>
+                    <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                        شبكة من الشركات المتخصصة التي تعمل معاً لتحقيق أهدافنا الاستراتيجية
+                    </p>
+                </div>
+
+                <!-- Subsidiaries -->
+                <div class="max-w-4xl mx-auto">
+                    <div
+                        class=" shahm-card p-8 md:p-12 shadow-xl border border-gray-100 hover-lift transition-all duration-300">
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                            <!-- Content -->
+                            <div>
+                                <div class="flex items-center space-x-3 mb-6">
+                                    <div class="w-12 h-12 rounded-xl flex items-center justify-center">
+                                        <!-- Placeholder for Shahm Logo - Replace with actual logo -->
+                                        <div
+                                            class="h-8 w-8 rounded bg-gradient-to-br from-blue-600 to-blue-800 flex items-center justify-center">
+                                            <span class="text-white font-bold text-xs">شهم</span>
+                                        </div>
+                                    </div>
+                                    <h3 class="text-3xl font-bold text-blue-950">
+                                        شهم الوطنية للحلول المالية
+                                    </h3>
+                                </div>
+
+                                <p class="text-lg text-gray-700 mb-8 leading-relaxed">
+                                    شركة متخصصة في تقديم الخدمات المتنوعة التي تدعم أهداف المجموعة الاستراتيجية وتساهم
+                                    في تحقيق رؤية السعودية 2030.
+                                </p>
+
+                                <!-- Services -->
+                                <div class="mb-8">
+                                    <h4 class="text-xl font-semibold mb-4 text-blue-950">
+                                        الخدمات الرئيسية:
+                                    </h4>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                        <div class="flex items-center space-x-2">
+                                            <!-- ArrowLeft Icon -->
+                                            <svg class="h-4 w-4 ml-2 text-brand-gold" fill="none" stroke="currentColor"
+                                                 viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                      d="M15 19l-7-7 7-7"/>
+                                            </svg>
+                                            <span class="text-gray-600">الخدمات الاستشارية</span>
+                                        </div>
+                                        <div class="flex items-center space-x-2">
+                                            <svg class="h-4 w-4 ml-2 text-brand-gold" fill="none" stroke="currentColor"
+                                                 viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                      d="M15 19l-7-7 7-7"/>
+                                            </svg>
+                                            <span class="text-gray-600">إدارة المشاريع</span>
+                                        </div>
+                                        <div class="flex items-center space-x-2">
+                                            <svg class="h-4 w-4 ml-2 text-brand-gold" fill="none" stroke="currentColor"
+                                                 viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                      d="M15 19l-7-7 7-7"/>
+                                            </svg>
+                                            <span class="text-gray-600">التطوير التجاري</span>
+                                        </div>
+                                        <div class="flex items-center space-x-2">
+                                            <svg class="h-4 w-4 ml-2 text-brand-gold" fill="none" stroke="currentColor"
+                                                 viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                      d="M15 19l-7-7 7-7"/>
+                                            </svg>
+                                            <span class="text-gray-600">الحلول المتكاملة</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- CTA -->
+                                <button
+                                    class="hover-scale transition-all duration-300 shadow-lg font-semibold px-6 py-3 rounded-full text-white bg-secondary-dark">
+                                    تعرف على المزيد
+                                    <!-- ArrowRight Icon -->
+                                    <svg class="inline mr-2 h-4 w-4" fill="none" stroke="currentColor"
+                                         viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                              d="M9 5l7 7-7 7"/>
+                                    </svg>
+                                </button>
+                            </div>
+
+                            <!-- Stats -->
+                            <div class="space-y-6">
+                                <div class="bg-white rounded-2xl p-6 shadow-lg">
+                                    <div class="grid grid-cols-3 gap-6 text-center">
+                                        <div>
+                                            <div class="text-3xl mb-2 text-blue-900"
+                                                 style="font-family: 'Montserrat', sans-serif;">
+                                                2018
+                                            </div>
+                                            <div class="text-sm text-gray-600">سنة التأسيس</div>
+                                        </div>
+                                        <div>
+                                            <div class="text-3xl mb-2 text-brand-gold"
+                                                 style="font-family: 'Montserrat', sans-serif;">
+                                                150+
+                                            </div>
+                                            <div class="text-sm text-gray-600">موظف</div>
+                                        </div>
+                                        <div>
+                                            <div class="text-3xl mb-2 text-green-600"
+                                                 style="font-family: 'Montserrat', sans-serif;">
+                                                500+
+                                            </div>
+                                            <div class="text-sm text-gray-600">مشروع</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Achievement Cards -->
+                                <div class="space-y-4">
+                                    <div class="bg-gradient-to-r rounded-xl p-4 text-white"
+                                         style="background: linear-gradient(to right, #1B365D, #1d4ed8);">
+                                        <div class="flex items-center space-x-3">
+                                            <!-- TrendingUp Icon -->
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                                 stroke-linecap="round" stroke-linejoin="round"
+                                                 class="lucide lucide-trending-up h-6 w-6 text-[var(--sahm-gold)]"
+                                                 aria-hidden="true">
+                                                <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+                                                <polyline points="16 7 22 7 22 13"></polyline>
+                                            </svg>
+                                            <div>
+                                                <div class="font-semibold">نمو مستمر</div>
+                                                <div class="text-sm opacity-90">زيادة سنوية في الأعمال</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="bg-gradient-to-r rounded-xl p-4"
+                                         style="background: linear-gradient(to right, #D4AF37, #eab308); color:#1B365D;">
+                                        <div class="flex items-center space-x-3">
+                                            <!-- Star Icon -->
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                                 stroke-linecap="round" stroke-linejoin="round"
+                                                 class="lucide lucide-star h-6 w-6" aria-hidden="true">
+                                                <path
+                                                    d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path>
+                                            </svg>
+                                            <div>
+                                                <div class="font-semibold">جودة متميزة</div>
+                                                <div class="text-sm opacity-90">معايير عالية في التنفيذ</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Future Expansion -->
+                <div class="mt-16 text-center">
+                    <div class="qiamna-card rounded-3xl p-8 md:p-12">
+                        <h3 class="text-3xl font-bold mb-4" style="color: #1B365D">
+                            التوسع المستقبلي
+                        </h3>
+                        <p class="text-lg text-gray-700 mb-6 max-w-2xl mx-auto">
+                            نعمل على توسيع شبكة شركاتنا التابعة لتشمل المزيد من القطاعات الحيوية والمبتكرة
+                        </p>
+                        <div class="flex flex-wrap justify-center gap-4">
+                            <div class="bg-white px-4 py-2 rounded-full shadow-md">
+                                <span class="font-medium" style="color: #1B365D;">التقنية المالية</span>
+                            </div>
+                            <div class="bg-white px-4 py-2 rounded-full shadow-md">
+                                <span class="font-medium" style="color: #1B365D;">الطاقة المتجددة</span>
+                            </div>
+                            <div class="bg-white px-4 py-2 rounded-full shadow-md">
+                                <span class="font-medium" style="color: #1B365D;">الذكاء الاصطناعي</span>
+                            </div>
+                            <div class="bg-white px-4 py-2 rounded-full shadow-md">
+                                <span class="font-medium" style="color: #1B365D;">الصحة الرقمية</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="contact" class="py-20">
+            <div class="container mx-auto px-4">
+
+                <div class="text-center mb-16">
+                    <div class="inline-flex items-center justify-center w-16 h-16 bg-brand-brown rounded-full mb-6">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                             class="h-8 w-8 text-white">
+                            <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-bold text-brand-brown mb-6">
+                        تواصل معنا
+                    </h2>
+                    <p class="text-xl text-gray-600/80 font-semibold max-w-3xl mx-auto">
+                        نحن هنا لخدمتكم والإجابة على جميع استفساراتكم. تواصلوا معنا اليوم وابدؤوا رحلتكم الاستثمارية
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+
+                    <div>
+                        <div class="card1 p-8 ">
+                            <h3 class="text-2xl font-bold text-brand-gold-light mb-6">
+                                أرسل رسالة
+                            </h3>
+
+                            <form action="#" method="POST" class="space-y-6">
+                                <input type="hidden" name="_token" value="SfsCXlvXu0OeKBYxIl9CgMUJ2MreA1ItJ2gDUoua"
+                                       autocomplete="off">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label for="name" class="block text-sm font-semibold text-gray-700 mb-2">
+                                            الاسم الكامل
+                                        </label>
+                                        <input
+                                            type="text"
+                                            name="name"
+                                            id="name"
+                                            class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-offset-0 disabled:opacity-50 disabled:cursor-not-allowed focus:ring-blue-500/20 transition-all duration-300"
+                                            placeholder="أدخل اسمك الكامل"
+                                            required
+                                        />
+                                    </div>
+                                    <div>
+                                        <label for="email" class="block text-sm font-semibold text-gray-700 mb-2">
+                                            البريد الإلكتروني
+                                        </label>
+                                        <input
+                                            type="email"
+                                            name="email"
+                                            id="email"
+                                            class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-offset-0 disabled:opacity-50 disabled:cursor-not-allowed focus:ring-blue-500/20 transition-all duration-300"
+                                            placeholder="أدخل بريدك الإلكتروني"
+                                            required
+                                        />
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label for="phone" class="block text-sm font-semibold text-gray-700 mb-2">
+                                            رقم الهاتف
+                                        </label>
+                                        <input
+                                            type="tel"
+                                            name="phone"
+                                            id="phone"
+                                            class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-offset-0 focus:ring-blue-500/20 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300"
+                                            placeholder="أدخل رقم هاتفك"
+                                        />
+                                    </div>
+                                    <div>
+                                        <label for="subject" class="block text-sm font-semibold text-gray-700 mb-2">
+                                            الموضوع
+                                        </label>
+                                        <div class="relative w-full">
+                                            <select
+                                                name="subject"
+                                                id="subject"
+                                                class="w-full appearance-none px-4 py-3 pr-10 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-0 focus:ring-blue-500/20  transition duration-300 ease-in-out disabled:opacity-50 disabled:cursor-not-allowed"
+                                                required
+                                            >
+                                                <option value="">اختر الموضوع</option>
+                                                <option value="investment">استفسار استثماري</option>
+                                                <option value="partnership">شراكة تجارية</option>
+                                                <option value="services">الخدمات</option>
+                                                <option value="other">أخرى</option>
+                                            </select>
+
+                                            <div
+                                                class="absolute inset-y-0 right-3 flex items-center pointer-events-none text-gray-400">
+                                                <svg class="w-5 h-5" fill="none" stroke="currentColor"
+                                                     viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                                          stroke-width="2" d="M19 9l-7 7-7-7"/>
+                                                </svg>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="message" class="block text-sm font-semibold text-gray-700 mb-2">
+                                        الرسالة
+                                    </label>
+                                    <textarea
+                                        name="message"
+                                        id="message"
+                                        rows="6"
+                                        class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-offset-0 disabled:opacity-50 disabled:cursor-not-allowed focus:ring-blue-500/20 transition-all duration-300 resize-none"
+                                        placeholder="اكتب رسالتك هنا..."
+                                        required
+                                    ></textarea>
+                                </div>
+
+                                <button data-slot="button"
+                                        class="button-l bg-brand-gold hover:bg-brand-amber inline-flex items-center flex-row-reverse justify-center gap-2 whitespace-nowrap text-sm w-full py-3 text-white [&amp;_svg]:pointer-events-none [&amp;_svg:not([class*='size-'])]:size-4 shrink-0 [&amp;_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive px-4 has-[&gt;svg]:px-3 font-semibold"
+                                        type="submit">إرسال الرسالة
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                         stroke-linejoin="round" class="mr-2 h-5 w-5" aria-hidden="true">
+                                        <path
+                                            d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"></path>
+                                        <path d="m21.854 2.147-10.94 10.939"></path>
+                                    </svg>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+
+                    <div class="space-y-8">
+
+                        <div class="space-y-6">
+                            <div
+                                onclick="window.open(&#039;https://wa.me/966558555229&#039;, &#039;_blank&#039;);"
+                                class="card1 p-6 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                                <div class="flex items-center space-x-4">
+                                    <div
+                                        class="w-12 h-12 rounded-xl bg-gradient-to-r from-green-400 to-emerald-600 flex items-center justify-center flex-shrink-0">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                             viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                             stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6 text-white">
+                                            <path
+                                                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-lg font-semibold mb-1">
+                                            الهاتف
+                                        </h4>
+                                        <p class="text-gray-600" dir='ltr'>
+                                            +966 55 855 5229
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div
+                                onclick="window.location.href = &#039;mailto:info@sahmholding.com&#039;"
+                                class="card1 p-6 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                                <div class="flex items-center space-x-4">
+                                    <div
+                                        class="w-12 h-12 rounded-xl bg-gradient-to-r from-blue-400 to-blue-600 flex items-center justify-center flex-shrink-0">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                             viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                             stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6 text-white">
+                                            <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                                            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-lg font-semibold mb-1">
+                                            البريد الإلكتروني
+                                        </h4>
+                                        <p class="text-gray-600" dir='ltr'>
+                                            info@sahmholding.com
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div
+                                onclick="() =&gt; {};"
+                                class="card1 p-6 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                                <div class="flex items-center space-x-4">
+                                    <div
+                                        class="w-12 h-12 rounded-xl bg-gradient-to-r from-purple-400 to-purple-600 flex items-center justify-center flex-shrink-0">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                             viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                             stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6 text-white">
+                                            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                                            <circle cx="12" cy="10" r="3"></circle>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-lg font-semibold mb-1">
+                                            العنوان
+                                        </h4>
+                                        <p class="text-gray-600" dir='ltr'>
+                                            جدة، المملكة العربية السعودية
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div
+                                onclick="() =&gt; {};"
+                                class="card1 p-6 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                                <div class="flex items-center space-x-4">
+                                    <div
+                                        class="w-12 h-12 rounded-xl bg-gradient-to-r from-orange-400 to-red-500 flex items-center justify-center flex-shrink-0">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                             viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                             stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6 text-white">
+                                            <circle cx="12" cy="12" r="10"></circle>
+                                            <polyline points="12 6 12 12 16 14"></polyline>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-lg font-semibold mb-1">
+                                            ساعات العمل
+                                        </h4>
+                                        <p class="text-gray-600" dir='ltr'>
+                                            السبت - الخميس: 8:00 ص - 6:00 م
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div
+                            class="card1 bgm p-8 text-white relative overflow-hidden" style="color: rgb(32, 34, 40)">
+                            <div class="relative z-10">
+                                <h3 class="text-2xl font-bold mb-4">
+                                    ابدأ رحلتك الاستثمارية معنا
+                                </h3>
+                                <p class=" mb-6" style="color: #717687">
+                                    انضم إلى شركائنا الناجحين واستفد من خبرتنا الواسعة في عالم الاستثمار
+                                </p>
+                                <button
+                                    class="button-l bg-brand-gold hover:bg-brand-amber font-bold px-6 py-3 text-white"
+                                    onclick="window.open('https://wa.me/966558555229', '_blank');">
+                                    احجز استشارة مجانية
+                                </button>
+                            </div>
+                        </div>
+
+
+                        <div class="card1 p-6">
+                            <h4 class="text-lg font-semibold mb-4">
+                                موقعنا
+                            </h4>
+                            <div class="bg-gray-100 rounded-xl h-48 flex items-center justify-center">
+                                <iframe
+                                    src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3710.6234567890123!2d39.1847784!3d21.5047348!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjHCsDMwJzE3LjEiTiAzOcKwMTEnMTMuMSJF!5e0!3m2!1sar!2ssa!4v1693123456789!5m2!1sar!2ssa"
+                                    width="100%"
+                                    height="100%"
+                                    style="border:0; border-radius: 0.75rem;"
+                                    allowfullscreen=""
+                                    loading="lazy"
+                                    referrerpolicy="no-referrer-when-downgrade">
+                                </iframe>
+                            </div>
+                            <p class="text-sm text-gray-500 text-center mt-4">جدة، شارع خالد بن الوليد، مركز الأعمال
+                                المتطورة - المملكة العربية السعودية</p>
+                            <div class="flex justify-center gap-2 mt-4">
+                                <a href="https://maps.app.goo.gl/D4rUj9JHusnKasV36?g_st=iw" target="_blank"
+                                   class="inline-flex items-center px-3 py-1.5 border border-transparent text-xs rounded-md shadow-sm text-brand-brown bg-white hover:bg-white/90 focus:outline-none focus:ring-2 focus:ring-offset-1 font-semibold focus:ring-brand-amber/30 gap-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none"
+                                         viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                              d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                              d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                    </svg>
+                                    فتح في خرائط جوجل
+                                </a>
+                                <a href="https://www.google.com/maps/dir/?api=1&destination=21.5047348,39.1869674"
+                                   target="_blank"
+                                   class="inline-flex items-center px-3 py-1.5 border border-transparent text-xs rounded-md shadow-sm text-brand-brown bg-white hover:bg-white/90 focus:outline-none focus:ring-2 focus:ring-offset-1 font-semibold focus:ring-brand-amber/30 gap-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none"
+                                         viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                              d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/>
+                                    </svg>
+                                    الحصول على الاتجاهات
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <footer class="bg-[#1B365D] text-white relative overflow-hidden">
+
+            <div class="absolute inset-0 opacity-5">
+                <div class="absolute top-0 left-0 w-full h-full">
+                    <div class="absolute top-20 right-20 w-40 h-40 border border-brand-gold rounded-full"></div>
+                    <div class="absolute bottom-20 left-20 w-32 h-32 bg-brand-gold rounded-lg rotate-45"></div>
+                    <div
+                        class="absolute top-1/2 left-1/2 w-24 h-24 border-2 border-white rounded-full transform -translate-x-1/2 -translate-y-1/2"></div>
+                </div>
+            </div>
+
+            <div class="relative z-10">
+
+                <div class="container mx-auto px-4 py-16">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+
+                        <div class="lg:col-span-1">
+                            <div class="mb-6">
+                                <img
+                                    src="http://localhost:8000/assets/sahm-logo.svg"
+                                    alt="شركة سهم القابضة"
+                                    class="h-16 w-auto mb-4"
+                                />
+                                <p class="text-blue-100 leading-relaxed">
+                                    شركة استثمارية سعودية رائدة برأس مال قدره 2 مليار ريال سعودي، نقود التحول في
+                                    القطاعات الحيوية والتقنية.
+                                </p>
+                            </div>
+
+
+                            <div class="space-y-3">
+                                <div class="flex items-center space-x-3">
+
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                         stroke-linejoin="round" class="h-5 w-5 text-brand-amber">
+                                        <path
+                                            d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                                    </svg>
+                                    <span class="text-blue-100 " dir='ltr'>+966 55 855 5229</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                         stroke-linejoin="round" class="h-5 w-5 text-brand-amber">
+                                        <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                                    </svg>
+                                    <span class="text-blue-100">info@sahmholding.com</span>
+                                </div>
+                                <div class="flex items-start space-x-3">
+
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                         stroke-linejoin="round" class="h-5 w-5 text-brand-amber mt-1">
+                                        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                                        <circle cx="12" cy="10" r="3"></circle>
+                                    </svg>
+                                    <span class="text-blue-100">جدة، المملكة العربية السعودية</span>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div>
+                            <h3 class="text-xl font-bold mb-6 text-brand-brown">الشركة</h3>
+                            <ul class="space-y-3">
+                                <li>
+                                    <a
+                                        href="#about"
+                                        class="text-blue-100 hover:text-brand-brown transition-colors duration-300"
+                                    >
+                                        من نحن
+                                    </a>
+                                </li>
+                                <li>
+                                    <a
+                                        href="#vision"
+                                        class="text-blue-100 hover:text-brand-brown transition-colors duration-300"
+                                    >
+                                        رؤيتنا
+                                    </a>
+                                </li>
+                                <li>
+                                    <a
+                                        href="#subsidiaries"
+                                        class="text-blue-100 hover:text-brand-brown transition-colors duration-300"
+                                    >
+                                        الشركات التابعة
+                                    </a>
+                                </li>
+                                <li>
+                                    <a
+                                        href="#news"
+                                        class="text-blue-100 hover:text-brand-brown transition-colors duration-300"
+                                    >
+                                        الأخبار
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+
+
+                        <div>
+                            <h3 class="text-xl font-bold mb-6 text-brand-brown">خدماتنا</h3>
+                            <ul class="space-y-3">
+                                <li>
+                                    <a
+                                        href="#services"
+                                        class="text-blue-100 hover:text-brand-brown transition-colors duration-300"
+                                    >
+                                        المقاولات
+                                    </a>
+                                </li>
+                                <li>
+                                    <a
+                                        href="#services"
+                                        class="text-blue-100 hover:text-brand-brown transition-colors duration-300"
+                                    >
+                                        التوريد
+                                    </a>
+                                </li>
+                                <li>
+                                    <a
+                                        href="#services"
+                                        class="text-blue-100 hover:text-brand-brown transition-colors duration-300"
+                                    >
+                                        التجارة
+                                    </a>
+                                </li>
+                                <li>
+                                    <a
+                                        href="#services"
+                                        class="text-blue-100 hover:text-brand-brown transition-colors duration-300"
+                                    >
+                                        العقار
+                                    </a>
+                                </li>
+                                <li>
+                                    <a
+                                        href="#services"
+                                        class="text-blue-100 hover:text-brand-brown transition-colors duration-300"
+                                    >
+                                        الخدمات التقنية
+                                    </a>
+                                </li>
+                                <li>
+                                    <a
+                                        href="#services"
+                                        class="text-blue-100 hover:text-brand-brown transition-colors duration-300"
+                                    >
+                                        إدارة المحافظ الرقمية
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+
+
+                        <div>
+                            <h3 class="text-xl font-bold mb-6 text-brand-brown">الدعم</h3>
+                            <ul class="space-y-3 mb-8">
+                                <li>
+                                    <a
+                                        href="#contact"
+                                        class="text-blue-100 hover:text-brand-brown transition-colors duration-300"
+                                    >
+                                        تواصل معنا
+                                    </a>
+                                </li>
+                                <li>
+                                    <a
+                                        href="#support"
+                                        class="text-blue-100 hover:text-brand-brown transition-colors duration-300"
+                                    >
+                                        الدعم الفني
+                                    </a>
+                                </li>
+                                <li>
+                                    <a
+                                        href="#faq"
+                                        class="text-blue-100 hover:text-brand-brown transition-colors duration-300"
+                                    >
+                                        الأسئلة الشائعة
+                                    </a>
+                                </li>
+                                <li>
+                                    <a
+                                        href="#privacy"
+                                        class="text-blue-100 hover:text-brand-brown transition-colors duration-300"
+                                    >
+                                        سياسة الخصوصية
+                                    </a>
+                                </li>
+                            </ul>
+
+
+                            <div>
+                                <h4 class="font-semibold mb-4 text-white">اشترك في نشرتنا الإخبارية</h4>
+                                <div class="flex">
+                                    <input
+                                        type="email"
+                                        placeholder="بريدك الإلكتروني"
+                                        class="flex-1 px-4 py-2 rounded-r-lg bg-white/10 border border-white/20 text-white placeholder-blue-200 focus:outline-none focus:ring-2 focus:ring-brand-gold"
+                                    />
+                                    <button
+                                        class="bg-brand-gold hover:bg-brand-amber text-white px-4 py-2 rounded-l-lg transition-colors duration-300">
+
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                             viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                             stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5">
+                                            <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                                            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="border-t border-white/10">
+                    <div class="container mx-auto px-4 py-8">
+                        <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+
+                            <div class="text-blue-100 text-center md:text-right">
+                                <p style="font-family: 'Tajawal', sans-serif;">
+                                    جميع الحقوق محفوظة
+                                    لـ شركة سهم القابضة
+                                    <span>© 2025</span>
+                                </p>
+                            </div>
+
+
+                            <div class="flex items-center space-x-4">
+                                <a
+                                    href="#"
+                                    class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-brand-amber hover:text-white/60 transition-all duration-300 transform hover:scale-110"
+                                    aria-label="LinkedIn"
+                                >
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                         stroke-linejoin="round" class="h-5 w-5">
+                                        <path
+                                            d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                                        <rect width="4" height="12" x="2" y="9"></rect>
+                                        <circle cx="4" cy="4" r="2"></circle>
+                                    </svg>
+                                </a>
+                                <a
+                                    href="#"
+                                    class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-brand-amber hover:text-white/60 transition-all duration-300 transform hover:scale-110"
+                                    aria-label="Twitter"
+                                >
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                         stroke-linejoin="round" class="h-5 w-5"
+                                         aria-hidden="true">
+                                        <path
+                                            d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path>
+                                    </svg>
+                                </a>
+                                <a
+                                    href="#"
+                                    class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-brand-amber hover:text-white/60 transition-all duration-300 transform hover:scale-110"
+                                    aria-label="Instagram"
+                                >
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                         stroke-linejoin="round" class="h-5 w-5">
+                                        <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                        <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+                                    </svg>
+                                </a>
+                                <a
+                                    href="#"
+                                    class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-brand-amber hover:text-white/60 transition-all duration-300 transform hover:scale-110"
+                                    aria-label="Facebook"
+                                >
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                         stroke-linejoin="round" class="h-5 w-5">
+                                        <path
+                                            d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                                    </svg>
+                                </a>
+                            </div>
+
+
+                            <button
+                                onclick="window.scrollTo({ top: 0, behavior: 'smooth' });"
+                                class="w-12 h-12 bg-brand-gold rounded-full flex items-center justify-center text-white/90 cursor-pointer hover:bg-brand-amber transition-all duration-300 transform hover:scale-110 shadow-lg"
+                                aria-label="العودة إلى الأعلى"
+                            >
+
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                     fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                     stroke-linejoin="round" class="h-6 w-6">
+                                    <path d="m5 12 7-7 7 7"></path>
+                                    <path d="M12 19V5"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+</div>
+<div class="fixed-page-background"></div>
+
+<!-- Mobile Menu Toggle Script (vanilla JS) -->
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-white/20', 'backdrop-blur-lg', 'shadow-md');
+            } else {
+                navbar.classList.remove('bg-white/20', 'backdrop-blur-lg', 'shadow-md');
+            }
+        });
+
+        var btn = document.getElementById('mobile-menu-button');
+        var menu = document.getElementById('mobile-menu');
+        if (btn && menu) {
+            btn.addEventListener('click', function () {
+                var expanded = btn.getAttribute('aria-expanded') === 'true';
+                var opening = !expanded;
+                btn.setAttribute('aria-expanded', String(opening));
+
+                // Animate button rotation
+                btn.classList.toggle('rotate-90');
+
+                // Animate menu show/hide using Tailwind utility classes
+                var closedClasses = ['max-h-0', 'opacity-0', 'scale-y-95', 'invisible', 'pointer-events-none'];
+                var openClasses = ['max-h-96', 'opacity-100', 'scale-y-100', 'visible', 'pointer-events-auto'];
+
+                if (opening) {
+                    closedClasses.forEach(function (c) {
+                        menu.classList.remove(c);
+                    });
+                    openClasses.forEach(function (c) {
+                        menu.classList.add(c);
+                    });
+                } else {
+                    openClasses.forEach(function (c) {
+                        menu.classList.remove(c);
+                    });
+                    closedClasses.forEach(function (c) {
+                        menu.classList.add(c);
+                    });
+                }
+
+                // Swap icon (Font Awesome)
+                var icon = btn.querySelector('i');
+                if (icon) {
+                    icon.classList.toggle('fa-bars');
+                    icon.classList.toggle('fa-xmark');
+                }
+            });
+        }
+    });
+</script>
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const counters = document.querySelectorAll(".counter");
+        const cards = document.querySelectorAll(".stat-card");
+
+        // دالة لتحريك الأرقام بشكل smoother مع easing
+        function animateCounter(counter) {
+            const target = +counter.getAttribute("data-target");
+            const prefix = counter.getAttribute("data-prefix") || "";
+            const duration = 2000;
+            let start = null;
+
+            function step(timestamp) {
+                if (!start) start = timestamp;
+                const progress = Math.min((timestamp - start) / duration, 1);
+                // easing (easeOutCubic)
+                const easedProgress = 1 - Math.pow(1 - progress, 3);
+                counter.textContent = prefix + Math.floor(easedProgress * target);
+
+                if (progress < 1) {
+                    requestAnimationFrame(step);
+                } else {
+                    counter.textContent = prefix + target;
+                }
+            }
+
+            requestAnimationFrame(step);
+        }
+
+        // IntersectionObserver لتشغيل الأنيميشن لما تظهر العناصر
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const card = entry.target;
+                    card.classList.add("visible");
+
+                    const counter = card.querySelector(".counter");
+                    if (counter && !counter.classList.contains("done")) {
+                        animateCounter(counter);
+                        counter.classList.add("done");
+                    }
+
+                    observer.unobserve(card);
+                }
+            });
+        }, {threshold: 0.3});
+
+        cards.forEach(card => observer.observe(card));
+    });
+</script>
+
+</body>
+</html>
