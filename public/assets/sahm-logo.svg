@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 60" width="200" height="60">
+  <defs>
+    <linearGradient id="sahmGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#EFBA4A"/>
+      <stop offset="100%" style="stop-color:#CC9200"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- Background circle -->
+  <circle cx="30" cy="30" r="25" fill="url(#sahmGradient)" opacity="0.1"/>
+  
+  <!-- Arrow symbol -->
+  <path d="M20 30 L35 15 L32 12 L15 29 L32 46 L35 43 L20 30 Z" fill="url(#sahmGradient)"/>
+  <path d="M25 28 L45 28 L45 32 L25 32 Z" fill="url(#sahmGradient)"/>
+  
+  <!-- Company name in Arabic -->
+  <text x="70" y="25" font-family="Tajawal, Arial" font-size="14" font-weight="bold" fill="#CC9200">سهم القابضة</text>
+  <text x="70" y="42" font-family="Tajawal, Arial" font-size="10" fill="#666">التجارية</text>
+</svg>

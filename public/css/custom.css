@@ -1,0 +1,205 @@
+:root {
+    --border-new: #f2f2f2;
+    --ss-orange: #ff891c;
+    --ss-dark-organge: #f06351;
+}
+
+@theme {
+    --font-sans: "Tajawal", ui-sans-serif, system-ui, sans-serif;
+    --font-heading: "Tajawal", ui-sans-serif, system-ui, sans-serif;
+
+    --color-brand-gold: #EFBA4A;
+    --color-brand-gold-light: #EBBC62;
+    --color-brand-amber: #E2A727;
+    --color-brand-yellow-soft: #F7D18A;
+    --color-brand-brown: #CC9200;
+
+    --color-secondary: #ff891c;
+    --color-secondary-light: #ffb776;
+    --color-secondary-dark: #e06a00;
+
+    --color-neutral-dark: #22324C;
+    --color-neutral-gray: #5B6B7A;
+    --color-neutral-light: #F5F8FC;
+
+    --color-success: #2DBE6C;
+    --color-warning: #F7A041;
+    --color-error: #E05252;
+}
+
+body {
+    font-family: 'Tajawal', ui-sans-serif, system-ui, sans-serif;
+    scroll-behavior: smooth;
+}
+
+.fixed-page-background {
+    z-index: 1;
+    background-image: linear-gradient(45deg, #eef, #e7e5ff 10%, #eeeef5 23%, #f6f0ff 40%, #eeedff 61%, #ecf2ff 80%, #f5eafa);
+    position: fixed;
+    inset: 0%;
+}
+
+.fixed-page-background_img {
+    width: 100%;
+    height: 100vh;
+    position: absolute;
+    inset: 0%
+}
+
+.blur {
+    opacity: 1;
+    -webkit-backdrop-filter: blur(17px);
+    backdrop-filter: blur(17px);
+    width: 100%;
+    height: 100vh;
+    display: none;
+    position: fixed;
+    inset: 0%
+}
+
+.page-wrapper {
+    z-index: 2;
+    position: relative
+}
+
+.base-card {
+    border: 1px solid var(--border-new);
+    background-color: #fcfcfc66;
+    box-shadow: 1px 0 #fff, 0 13px 1rem #1d1f2708
+}
+
+.bgm {
+    background-image: linear-gradient(315deg, #fffbee, #fff2ec 10%, snow 23%, #fbf8ff 40%, #faf5ff 61%, #fbecff 80%, #f6e2ff);
+    border-radius: 1.5rem;
+    padding-top: 2.8125rem
+}
+
+.stat-card {
+    grid-column-gap: 1rem;
+    grid-row-gap: 1rem;
+    border: 1px solid var(--border-new);
+    background-color: #ffffff4d;
+    border-radius: 1.5rem;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    display: flex;
+    transition: all 0.8s ease-out;
+    animation: fade-in-scale 0.8s ease-out forwards;
+    opacity: 0;
+    transform: scale(0.9);
+}
+
+.stat-card.visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.stat-card:nth-child(1) {
+    animation-delay: 0.8s;
+}
+
+.stat-card:nth-child(2) {
+    animation-delay: 1s;
+}
+
+.stat-card:nth-child(3) {
+    animation-delay: 1.2s;
+}
+
+.stat-card:nth-child(4) {
+    animation-delay: 1.4s;
+}
+
+@keyframes fade-in-scale {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.wbg {
+    border: 1px solid var(--border-new);
+    background-color: #ffffff4d;
+}
+
+.icon-grid_item {
+    grid-column-gap: 1rem;
+    grid-row-gap: 1rem;
+    border: 1px solid var(--border-new);
+    background-color: #ffffff4d;
+    border-radius: 1.5rem;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    min-height: 16.25rem;
+    padding: 2.5rem;
+    display: flex
+}
+
+.icon-grid_icon {
+    width: 2rem
+}
+
+.card1 {
+    background-color: #ffffff82;
+    border: 1px solid #ffffff80;
+    border-radius: 1.5rem;
+    box-shadow: 1px 0 #fff, 0 8px 1.125rem #2a349308
+}
+
+.button-l {
+    text-align: center;
+    border-radius: 5rem;
+    flex: 0 auto;
+    font-weight: 600;
+    transition: transform .25s cubic-bezier(.165, .84, .44, 1), box-shadow .25s cubic-bezier(.165, .84, .44, 1);
+}
+
+.button-l:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 15px rgba(255, 137, 28, 0.3);
+}
+
+.button-l:active {
+    box-shadow: none;
+    transform: none
+}
+
+.qiamna-card {
+    border: 1px solid var(--border-new);
+    background-color: #ffffff4d;
+    border-radius: 1.5rem;
+}
+
+.shahm-card {
+    background-color: #ffffff82;
+    border: 1px solid #ffffff80;
+    border-radius: 1.5rem;
+    box-shadow: 1px 0 #fff, 0 8px 1.125rem #2a349308;
+}
+
+/* Mobile menu animations */
+.mobile-menu-open {
+    max-height: 500px !important;
+    opacity: 1 !important;
+    transform: scaleY(1) !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+}
+
+/* Smooth scrolling for anchor links */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Custom focus styles for accessibility */
+a:focus, button:focus {
+    outline: 2px solid var(--color-brand-gold);
+    outline-offset: 2px;
+}
